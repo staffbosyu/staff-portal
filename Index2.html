@@ -262,7 +262,7 @@
       let h = '<ul>';
       selectedJobs.forEach(j => h += `<li style="margin-bottom:8px;">${j.date}: ${j.name} <button style="margin-left:10px; cursor:pointer;" onclick="removeJobFromModal('${j.id}')">取消</button></li>`);
       
-      showModal('応募確認', h + '</ul><p style="margin-top:15px; color:var(--primary); font-weight:bold;">この内容で応募しますか？</p>', function() {
+      showModal('応募確認', h + '</ul><p style="margin-top:15px; color:var(--primary); font-weight:bold;">この内容で応募しますか？※すでにスケジュール調整で勤務可とした日程は追加募集に応募できません</p>', function() {
         toggleLoading(true);
         
         callGasApi({
